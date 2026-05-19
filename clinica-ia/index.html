@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DentalIA - Sistema de Atendimento Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="10" fill="#E8F5FF"/>
+                    <path d="M20 8C13.37 8 8 13.37 8 20s5.37 12 12 12 12-5.37 12-12-5.37-12-12-12zm0 2c5.52 0 10 4.48 10 10s-4.48 10-10 10-10-4.48-10-10 4.48-10 10-10z" fill="#0066CC"/>
+                    <path d="M20 12c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z" fill="#0066CC"/>
+                </svg>
+                <div>
+                    <h1>DentalIA</h1>
+                    <p>Pro</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                    <polyline points="13 2 13 9 20 9"></polyline>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Chat</span>
+            </a>
+            <a href="#" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="19" cy="12" r="1"></circle>
+                    <circle cx="5" cy="12" r="1"></circle>
+                </svg>
+                <span>Configurações</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="avatar">👨‍⚕️</div>
+                <div>
+                    <p>Dr. Carlos</p>
+                    <span>Dentista</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>Dashboard de Atendimento</h1>
+                <p>Gerencie suas consultas e pacientes</p>
+            </div>
+            <div class="header-right">
+                <button class="btn-notification">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notification-badge">2</span>
+                </button>
+                <div class="user-avatar">JC</div>
+            </div>
+        </header>
+
+        <div class="content-container">
+            <!-- Left Panel: Agenda -->
+            <section class="agenda-panel">
+                <div class="panel-header">
+                    <h2>📅 Agenda de Hoje</h2>
+                    <button class="btn-small">Visualizar semana</button>
+                </div>
+
+                <div class="timeline">
+                    <div class="time-slot">
+                        <div class="time-label">09:00</div>
+                        <div class="time-content empty">
+                            <span>Disponível</span>
+                        </div>
+                    </div>
+                    <div class="time-slot">
+                        <div class="time-label">10:00</div>
+                        <div class="time-content empty">
+                            <span>Disponível</span>
+                        </div>
+                    </div>
+                    <div class="time-slot">
+                        <div class="time-label">14:00</div>
+                        <div class="time-content scheduled" id="slot-1400">
+                            <strong>João Silva</strong>
+                            <small>Limpeza Dental</small>
+                        </div>
+                    </div>
+                    <div class="time-slot">
+                        <div class="time-label">15:30</div>
+                        <div class="time-content scheduled" id="slot-1530">
+                            <strong>Maria Santos</strong>
+                            <small>Retorno</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Próximas Consultas</h3>
+                    <div class="upcoming-list" id="patientsCards">
+                        <div class="upcoming-item">
+                            <div class="upcoming-avatar">JS</div>
+                            <div class="upcoming-info">
+                                <strong>João Silva</strong>
+                                <span>Limpeza Dental • 14:00</span>
+                            </div>
+                            <div class="upcoming-status confirmed">✓</div>
+                        </div>
+                        <div class="upcoming-item">
+                            <div class="upcoming-avatar">MS</div>
+                            <div class="upcoming-info">
+                                <strong>Maria Santos</strong>
+                                <span>Retorno • 15:30</span>
+                            </div>
+                            <div class="upcoming-status confirmed">✓</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center: Chat -->
+            <section class="chat-panel">
+                <div class="chat-header-section">
+                    <h2>💬 Assistente Virtual</h2>
+                    <p>Seu atendimento com IA</p>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">Olá! Sou seu assistente de atendimento. Como posso ajudá-lo hoje?</div>
+                    </div>
+                </div>
+
+                <div class="chat-input-wrapper">
+                    <div class="chat-input-area">
+                        <input 
+                            type="text" 
+                            id="chatInput" 
+                            placeholder="Pergunte sobre agendamento, horários, urgência..."
+                            class="chat-input"
+                        >
+                        <button id="sendBtn" class="send-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16.6915026,12.4744748 L3.50612381,13.2599618 C3.19218622,13.2599618 3.03521743,13.4170592 3.03521743,13.5741566 L1.15159189,20.0151496 C0.8376543,20.8006365 0.99,21.89 1.77946707,22.52 C2.41,22.99 3.50612381,23.1 4.13399899,22.9429026 L21.714504,14.0454487 C22.6563168,13.5741566 23.1272231,12.6315722 22.9702544,11.6889879 C22.9702544,11.6889879 22.9702544,11.6889879 22.9702544,11.6889879 L4.13399899,2.79156304 C3.34915502,2.47320860 2.40734225,2.58439279 1.77946707,3.01273069 C0.994623095,3.4410686 0.837654326,4.53034837 1.15159189,5.31583523 L3.03521743,11.7568282 C3.03521743,11.9139256 3.19218622,12.071023 3.50612381,12.071023 L16.6915026,12.8565098 C16.6915026,12.8565098 17.1624089,12.8565098 17.1624089,12.4744748 C17.1624089,12.0924398 16.6915026,12.4744748 16.6915026,12.4744748 Z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Novo Agendamento -->
+            <section class="new-appointment-panel">
+                <div class="panel-header">
+                    <h2>➕ Nova Consulta</h2>
+                </div>
+
+                <form id="appointmentForm" class="appointment-form">
+                    <div class="form-group">
+                        <label for="patientName">Nome do Paciente</label>
+                        <input 
+                            type="text" 
+                            id="patientName" 
+                            placeholder="Seu nome completo"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patientPhone">Telefone</label>
+                        <input 
+                            type="tel" 
+                            id="patientPhone" 
+                            placeholder="(11) 9XXXX-XXXX"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceType">Tipo de Serviço</label>
+                        <select id="serviceType" required>
+                            <option value="">Selecione um serviço</option>
+                            <option value="Limpeza Dental">Limpeza Dental</option>
+                            <option value="Retorno">Retorno</option>
+                            <option value="Urgência - Dor de Dente">Urgência - Dor de Dente</option>
+                            <option value="Avaliação">Avaliação</option>
+                            <option value="Tratamento">Tratamento</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appointmentDate">Data Desejada</label>
+                        <input 
+                            type="date" 
+                            id="appointmentDate"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appointmentTime">Horário Preferido</label>
+                        <select id="appointmentTime" required>
+                            <option value="">Selecione um horário</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary-large">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14"></path>
+                        </svg>
+                        Agendar Consulta
+                    </button>
+                </form>
+
+                <div class="panel-section">
+                    <h3>Consultas Marcadas</h3>
+                    <span class="count-badge" id="appointmentsCount">0</span>
+                </div>
+            </section>
+        </div>
+
+        <!-- Appointments List -->
+        <section class="appointments-section">
+            <div class="section-header">
+                <h2>📋 Todas as Consultas</h2>
+                <div class="header-controls">
+                    <input type="search" placeholder="Buscar paciente..." class="search-input">
+                    <button class="btn-secondary">Exportar</button>
+                </div>
+            </div>
+
+            <div class="appointments-table-wrapper">
+                <table class="appointments-table" id="appointmentsTable">
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Telefone</th>
+                            <th>Serviço</th>
+                            <th>Data</th>
+                            <th>Horário</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentsList">
+                        <tr class="empty-state">
+                            <td colspan="6">Nenhuma consulta agendada</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
